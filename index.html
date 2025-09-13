@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>iPhone Quoted Generator</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://html2canvas.hertzen.com/dist/html2canvas.min.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #0a0a0a 0%, #1a1a1a 100%);
+            color: #fff;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 20px;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 500px;
+            margin: 0 auto;
+        }
+        
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        
+        h1 {
+            color: #ff2e2e;
+            font-size: 28px;
+            margin-bottom: 10px;
+            text-shadow: 0 0 10px rgba(255, 46, 46, 0.5);
+        }
+        
+        .telegram-info {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 20px;
+            background-color: #1a1a1a;
+            padding: 12px;
+            border-radius: 12px;
+            border: 1px solid #333;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+        }
+        
+        .telegram-info i {
+            color: #2AABEE;
+            font-size: 24px;
+        }
+        
+        .telegram-info a {
+            color: #fff;
+            text-decoration: none;
+            font-weight: bold;
+        }
+        
+        .telegram-info a:hover {
+            color: #2AABEE;
+            text-decoration: underline;
+        }
+        
+        .generator-container {
+            background-color: #1a1a1a;
+            border-radius: 16px;
+            padding: 25px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+            border: 1px solid #333;
+            margin-bottom: 30px;
+        }
+        
+        .input-group {
+            margin-bottom: 20px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: #ff2e2e;
+            font-weight: bold;
+        }
+        
+        textarea {
+            width: 100%;
+            background-color: #2a2a2a;
+            border: 2px solid #ff2e2e;
+            border-radius: 12px;
+            padding: 15px;
+            color: #fff;
+            font-size: 16px;
+            resize: vertical;
+            min-height: 120px;
+            transition: all 0.3s ease;
+        }
+        
+        textarea:focus {
+            outline: none;
+            border-color: #ff5e5e;
+            box-shadow: 0 0 10px rgba(255, 46, 46, 0.5);
+        }
+        
+        textarea::placeholder {
+            color: #aaa;
+        }
+        
+        .button-container {
+            text-align: center;
+        }
+        
+        button {
+            background: linear-gradient(145deg, #ff2e2e, #d10000);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            font-size: 18px;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            margin: 0 auto;
+            width: 100%;
+            max-width: 250px;
+        }
+        
+        button:hover {
+            background: linear-gradient(145deg, #ff5e5e, #ff2e2e);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(255, 0, 0, 0.3);
+        }
+        
+        button:active {
+            transform: translateY(0);
+        }
+        
+        .preview-container {
+            margin-top: 30px;
+            text-align: center;
+            display: none;
+            width: 100%;
+        }
+        
+        .preview-title {
+            color: #ff2e2e;
+            margin-bottom: 15px;
+        }
+        
+        #iphone-mockup {
+            width: 300px;
+            height: 600px;
+            margin: 0 auto;
+            background: #0a0a0a;
+            border: 2px solid #ff2e2e;
+            border-radius: 40px;
+            padding: 60px 20px;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 0 20px rgba(255, 46, 46, 0.3);
+        }
+        
+        #iphone-mockup:before {
+            content: '';
+            position: absolute;
+            top: 10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 50px;
+            height: 5px;
+            background: #333;
+            border-radius: 3px;
+        }
+        
+        #iphone-mockup:after {
+            content: '';
+            position: absolute;
+            bottom: 10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 40px;
+            height: 40px;
+            background: #333;
+            border-radius: 50%;
+            border: 2px solid #444;
+        }
+        
+        .screen {
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #1a1a1a 0%, #2a2a2a 100%);
+            border-radius: 20px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            overflow: hidden;
+        }
+        
+        .quote-display {
+            background-color: rgba(255, 46, 46, 0.1);
+            border-left: 4px solid #ff2e2e;
+            padding: 20px;
+            border-radius: 8px;
+            color: #fff;
+            font-size: 18px;
+            line-height: 1.6;
+            text-align: left;
+            max-height: 400px;
+            overflow-y: auto;
+            width: 100%;
+        }
+        
+        .download-btn {
+            margin-top: 20px;
+            background: linear-gradient(145deg, #2AABEE, #229ED9);
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .download-btn:hover {
+            background: linear-gradient(145deg, #5bc0ff, #2AABEE);
+        }
+        
+        .notification {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            padding: 15px 20px;
+            background: #ff2e2e;
+            color: white;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+            transform: translateX(100%);
+            transition: transform 0.3s ease;
+            z-index: 1000;
+        }
+        
+        .notification.show {
+            transform: translateX(0);
+        }
+        
+        footer {
+            margin-top: 30px;
+            text-align: center;
+            color: #666;
+            font-size: 14px;
+        }
+        
+        @media (max-width: 600px) {
+            #iphone-mockup {
+                width: 250px;
+                height: 500px;
+            }
+            
+            h1 {
+                font-size: 24px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>iPhone Quoted Generator</h1>
+            <div class="telegram-info">
+                <i class="fab fa-telegram"></i>
+                <span>Follow us: <a href="https://t.me/selaxpiw" target="_blank">@selaxpiw</a></span>
+            </div>
+        </header>
+        
+        <div class="generator-container">
+            <div class="input-group">
+                <label for="quote-text">
+                <textarea id="quote-text" placeholder="Tulis kutipan inspiratifmu di sini..."></textarea>
+            </div>
+            
+            <div class="button-container">
+                <button id="generate-btn">
+                    <i class="fas fa-paper-plane"></i>
+                    🚀 Kirim
+                </button>
+            </div>
+        </div>
+        
+        <div class="preview-container" id="preview-container">
+            <h2 class="preview-title">Pratinjau Kutipan iPhone</h2>
+            <div id="iphone-mockup">
+                <div class="screen">
+                    <div class="quote-display" id="quote-display">
+                        <!-- Kutipan akan ditampilkan di sini -->
+                    </div>
+                </div>
+            </div>
+            <button class="download-btn" id="download-btn">
+                <i class="fas fa-download"></i>
+                Download Gambar
+            </button>
+        </div>
+    </div>
+    
+    <div class="notification" id="notification">
+        Gambar berhasil didownload!
+    </div>
+    
+    <footer>
+        <p>© 2025 iPhone Quoted Generator | By @selaxpiw</p>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const generateBtn = document.getElementById('generate-btn');
+            const quoteText = document.getElementById('quote-text');
+            const quoteDisplay = document.getElementById('quote-display');
+            const previewContainer = document.getElementById('preview-container');
+            const downloadBtn = document.getElementById('download-btn');
+            const notification = document.getElementById('notification');
+            
+            generateBtn.addEventListener('click', function() {
+                const text = quoteText.value.trim();
+                
+                if (text === '') {
+                    showNotification('Silakan tulis kata-kata terlebih dahulu!', true);
+                    return;
+                }
+                
+                // Menampilkan kutipan di pratinjau
+                quoteDisplay.textContent = text;
+                previewContainer.style.display = 'block';
+                
+                // Scroll ke pratinjau
+                previewContainer.scrollIntoView({ behavior: 'smooth' });
+            });
+            
+            downloadBtn.addEventListener('click', function() {
+                const text = quoteText.value.trim();
+                
+                if (text === '') {
+                    showNotification('Silakan tulis kata-kata terlebih dahulu!', true);
+                    return;
+                }
+                
+                // Menggunakan html2canvas untuk mengkonversi elemen menjadi gambar
+                html2canvas(document.getElementById('iphone-mockup')).then(function(canvas) {
+                    // Membuat link untuk download
+                    const link = document.createElement('a');
+                    link.download = 'iphone-quote.png';
+                    link.href = canvas.toDataURL('image/png');
+                    link.click();
+                    
+                    // Tampilkan notifikasi
+                    showNotification('Gambar berhasil didownload!');
+                });
+            });
+            
+            function showNotification(message, isError = false) {
+                notification.textContent = message;
+                notification.style.background = isError ? '#ff2e2e' : '#2AABEE';
+                
+                notification.classList.add('show');
+                
+                setTimeout(function() {
+                    notification.classList.remove('show');
+                }, 3000);
+            }
+            
+            // Animasi tombol
+            const buttons = document.querySelectorAll('button');
+            buttons.forEach(button => {
+                button.addEventListener('mousedown', function() {
+                    this.style.transform = 'scale(0.98)';
+                });
+                
+                button.addEventListener('mouseup', function() {
+                    this.style.transform = '';
+                });
+                
+                button.addEventListener('mouseleave', function() {
+                    this.style.transform = '';
+                });
+            });
+            
+            // Contoh teks default
+            quoteText.value =
+        });
+    </script>
+</body>
+</html>
